@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Barkly Labs Connected Vape Interoperability Ecosystem — Barkly Docs</title>
+
+
+<style>
+
+:root {
+    --bg: #090909;
+    --panel: #111111;
+    --panel-2: #151515;
+    --text: #f2f2f2;
+    --muted: #8d8d8d;
+    --line: #292929;
+    --accent: #ff4fa3;
+    --accent-soft: rgba(255, 79, 163, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: var(--accent);
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 28px;
+
+    background: rgba(9, 9, 9, 0.92);
+    border-bottom: 1px solid var(--line);
+
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.brand-symbol {
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+.status {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    padding: 100px 28px 70px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(255, 79, 163, 0.04) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 79, 163, 0.04) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent
+    );
+}
+
+.hero-inner {
+    position: relative;
+
+    width: min(1100px, 100%);
+    margin: auto;
+}
+
+.kicker {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+}
+
+.hero h1 {
+    max-width: 900px;
+
+    margin: 18px 0;
+
+    font-size: clamp(42px, 8vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+}
+
+.hero p {
+    max-width: 700px;
+
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.source {
+    margin-top: 28px;
+
+    color: #666;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+.document {
+    width: min(1000px, calc(100% - 40px));
+
+    margin: 50px auto 100px;
+}
+
+.document-card {
+    padding: clamp(28px, 5vw, 60px);
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+}
+
+.document-card h1,
+.document-card h2,
+.document-card h3,
+.document-card h4 {
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.document-card h1 {
+    margin-top: 55px;
+    font-size: clamp(30px, 5vw, 48px);
+}
+
+.document-card h2 {
+    margin-top: 48px;
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+.document-card h3 {
+    margin-top: 36px;
+    font-size: 25px;
+}
+
+.document-card h4 {
+    margin-top: 28px;
+    font-size: 20px;
+}
+
+.document-card p {
+    max-width: 850px;
+    color: #c8c8c8;
+}
+
+.document-card ul,
+.document-card ol {
+    max-width: 850px;
+    padding-left: 25px;
+    color: #c8c8c8;
+}
+
+.document-card li {
+    margin: 8px 0;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+
+    margin: 30px 0;
+}
+
+table {
+    width: 100%;
+    min-width: 500px;
+
+    border-collapse: collapse;
+
+    background: var(--panel-2);
+}
+
+th,
+td {
+    padding: 14px 16px;
+
+    text-align: left;
+    vertical-align: top;
+
+    border: 1px solid var(--line);
+}
+
+th {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+td {
+    color: #c8c8c8;
+}
+
+footer {
+    padding: 30px 28px;
+
+    border-top: 1px solid var(--line);
+
+    color: #666;
+    font-family: monospace;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+
+    .topbar {
+        padding: 15px 18px;
+    }
+
+    .status {
+        display: none;
+    }
+
+    .hero {
+        padding: 70px 20px 50px;
+    }
+
+    .document {
+        width: calc(100% - 24px);
+        margin-top: 25px;
+    }
+
+    .document-card {
+        padding: 24px 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="/">
+        <span class="brand-symbol">◆</span>
+        BARKLY LABS
+    </a>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        DOCUMENTATION
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-inner">
+
+        <div class="kicker">
+            BARKLY / KNOWLEDGE
+        </div>
+
+        <h1>
+            Barkly Labs Connected Vape Interoperability Ecosystem
+        </h1>
+
+        <p>
+            Generated documentation produced by Barkly Docs.
+        </p>
+
+        <div class="source">
+            SOURCE: C:\Users\nickk\Documents\Funcitonal-Requiremnts\Barkly Conneted vape interoperabblity ecosystem.docx
+        </div>
+
+    </div>
+
+</section>
+
+
+<main class="document">
+
+    <article class="document-card">
+
+        <h1>Barkly Labs Connected Vape Interoperability Ecosystem</h1>
+<h2>Master Architecture and Technical Project Plan</h2>
+<p class="paragraph body-text">Project owner: Barkly Labs
+Standard status: Proposed, version 0.1
+Working project name: OpenCart (name clearance required)
+Licensing philosophy: Royalty-free protocol implementation; controlled official branding and certification.</p>
+<h2>1. Project Vision</h2>
+<p class="paragraph body-text">Create an open, manufacturer-neutral interoperability ecosystem for compatible smart vaping devices, cartridges, software applications and supporting services.</p>
+<p class="paragraph body-text">The ecosystem will allow independently developed devices and applications to exchange standardized product identity, device information and authorized purchase information.</p>
+<p class="paragraph body-text">The project will be maintained through transparent, collaborative technical development.</p>
+<h2>2. Ecosystem Components</h2>
+<h3>2.1 Device Standard</h3>
+<p class="paragraph body-text">Defines device identity, supported capabilities, communication interfaces, status reporting and interoperability requirements.</p>
+<h3>2.2 Cartridge Identity Standard</h3>
+<p class="paragraph body-text">Defines manufacturer-issued cartridge identification, product references, batch metadata, identity verification and NFC/NDEF interoperability.</p>
+<h3>2.3 Manufacturer Metadata Standard</h3>
+<p class="paragraph body-text">Defines standardized manufacturer profiles, product catalogs, product variants and metadata publication.</p>
+<h3>2.4 Application Standard</h3>
+<p class="paragraph body-text">Defines how independent applications discover devices, retrieve authorized metadata, present information and manage user permissions.</p>
+<h3>2.5 API Standard</h3>
+<p class="paragraph body-text">Defines REST endpoints, data schemas, authentication, authorization, error handling, event notifications and version compatibility.</p>
+<h3>2.6 Purchase Intelligence Standard</h3>
+<p class="paragraph body-text">Defines optional, user-authorized purchase records and aggregate market research capabilities.</p>
+<h3>2.7 Security and Privacy Standard</h3>
+<p class="paragraph body-text">Defines authentication, encryption, consent, data retention, export, deletion, access control and privacy requirements.</p>
+<h3>2.8 Certification Standard</h3>
+<p class="paragraph body-text">Defines implementation testing, certification procedures, compatibility marks, appeals and ongoing compliance.</p>
+<h2>3. Data Architecture</h2>
+<p class="paragraph body-text">The ecosystem separates four data domains:</p>
+<p class="paragraph body-text">Product metadata</p>
+<p class="paragraph body-text">Manufacturer</p>
+<p class="paragraph body-text">Product identifier</p>
+<p class="paragraph body-text">Product category</p>
+<p class="paragraph body-text">Product variant</p>
+<p class="paragraph body-text">Batch identifier</p>
+<p class="paragraph body-text">Manufacturer documentation reference</p>
+<p class="paragraph body-text">Device metadata</p>
+<p class="paragraph body-text">Device identifier</p>
+<p class="paragraph body-text">Manufacturer</p>
+<p class="paragraph body-text">Model</p>
+<p class="paragraph body-text">Firmware version</p>
+<p class="paragraph body-text">Supported protocol version</p>
+<p class="paragraph body-text">Capability information</p>
+<p class="paragraph body-text">Diagnostic status</p>
+<p class="paragraph body-text">Purchase records</p>
+<p class="paragraph body-text">Product identifier</p>
+<p class="paragraph body-text">Purchase timestamp</p>
+<p class="paragraph body-text">Quantity</p>
+<p class="paragraph body-text">Purchase price, when provided</p>
+<p class="paragraph body-text">Retailer reference</p>
+<p class="paragraph body-text">User authorization status</p>
+<p class="paragraph body-text">Aggregated analytics</p>
+<p class="paragraph body-text">Product category trends</p>
+<p class="paragraph body-text">Aggregate product popularity</p>
+<p class="paragraph body-text">Broad regional purchasing patterns</p>
+<p class="paragraph body-text">Product variant demand</p>
+<p class="paragraph body-text">Time-based market trends</p>
+<p class="paragraph body-text">Consumption telemetry is not required for purchase intelligence.</p>
+<h2>4. Purchase Intelligence Requirements</h2>
+<p class="paragraph body-text">Purchase intelligence is optional and separate from device interoperability.</p>
+<p class="paragraph body-text">Purchase information may originate from authorized retailer integrations, user-authorized receipt imports or other explicitly authorized purchase sources.</p>
+<p class="paragraph body-text">The ecosystem must not assume that cartridge identification proves a purchase.</p>
+<p class="paragraph body-text">Individual purchase records must not be sold, rented or disclosed to market research customers.</p>
+<p class="paragraph body-text">Commercial analytics must use aggregation, minimum group-size safeguards and documented re-identification risk controls.</p>
+<p class="paragraph body-text">Users must be able to review, export and delete their personal purchase records and manage optional data-sharing permissions.</p>
+<h2>5. API Architecture</h2>
+<p class="paragraph body-text">Initial API version: /v1</p>
+<p class="paragraph body-text">Resource groups:</p>
+<p class="paragraph body-text">Devices</p>
+<p class="paragraph body-text">Cartridges</p>
+<p class="paragraph body-text">Manufacturers</p>
+<p class="paragraph body-text">Products</p>
+<p class="paragraph body-text">Purchases</p>
+<p class="paragraph body-text">Consent</p>
+<p class="paragraph body-text">Analytics</p>
+<p class="paragraph body-text">Certification</p>
+<p class="paragraph body-text">Events</p>
+<p class="paragraph body-text">Developer applications</p>
+<p class="paragraph body-text">API documentation will include:</p>
+<p class="paragraph body-text">OpenAPI definitions</p>
+<p class="paragraph body-text">JSON schemas</p>
+<p class="paragraph body-text">Authentication requirements</p>
+<p class="paragraph body-text">Error response definitions</p>
+<p class="paragraph body-text">Rate limits</p>
+<p class="paragraph body-text">Versioning rules</p>
+<p class="paragraph body-text">Example requests and responses</p>
+<p class="paragraph body-text">SDK development guidance</p>
+<h2>6. Developer Ecosystem</h2>
+<p class="paragraph body-text">Barkly Labs will provide:</p>
+<p class="paragraph body-text">Public technical documentation</p>
+<p class="paragraph body-text">API reference</p>
+<p class="paragraph body-text">Developer onboarding guide</p>
+<p class="paragraph body-text">Non-heating reference identification prototype</p>
+<p class="paragraph body-text">Example applications</p>
+<p class="paragraph body-text">Test datasets</p>
+<p class="paragraph body-text">Conformance test suite</p>
+<p class="paragraph body-text">Issue tracker</p>
+<p class="paragraph body-text">Public technical proposal process</p>
+<p class="paragraph body-text">Independent implementations will not require official certification.</p>
+<h2>7. Governance</h2>
+<p class="paragraph body-text">Barkly Labs will initially maintain the specification.</p>
+<p class="paragraph body-text">Technical changes will be proposed publicly, reviewed by contributors and documented before acceptance.</p>
+<p class="paragraph body-text">Working groups will cover device interoperability, cartridge identity, APIs, privacy, security and conformance.</p>
+<p class="paragraph body-text">Manufacturers, developers, researchers and community members may participate.</p>
+<h2>8. Intellectual Property</h2>
+<p class="paragraph body-text">Barkly Labs retains its original intellectual property and official certification marks.</p>
+<p class="paragraph body-text">Protocol implementation rights will be granted royalty-free under the published license.</p>
+<p class="paragraph body-text">Official branding and certification will require separate authorization.</p>
+<p class="paragraph body-text">Contributor agreements and patent licensing terms will be published.</p>
+<h2>9. Safety and Regulatory Boundaries</h2>
+<p class="paragraph body-text">The interoperability specification does not authorize products for sale or establish regulatory approval.</p>
+<p class="paragraph body-text">Product manufacturers remain responsible for product safety, applicable regulatory requirements and product-specific compliance.</p>
+<p class="paragraph body-text">The initial reference implementation will focus on identification, metadata and non-heating software interoperability.</p>
+<p class="paragraph body-text">Heating-system operation and safety controls remain outside the initial interoperability reference implementation.</p>
+<h2>10. Development Roadmap</h2>
+<p class="paragraph body-text">Phase 1 — Foundation</p>
+<p class="paragraph body-text">Project naming and trademark review</p>
+<p class="paragraph body-text">Project charter</p>
+<p class="paragraph body-text">Licensing documents</p>
+<p class="paragraph body-text">Technical architecture</p>
+<p class="paragraph body-text">Governance procedures</p>
+<p class="paragraph body-text">Phase 2 — Core Specification</p>
+<p class="paragraph body-text">Device identity</p>
+<p class="paragraph body-text">Cartridge identity</p>
+<p class="paragraph body-text">Manufacturer metadata</p>
+<p class="paragraph body-text">API definitions</p>
+<p class="paragraph body-text">Privacy and security requirements</p>
+<p class="paragraph body-text">Phase 3 — Reference Software</p>
+<p class="paragraph body-text">Non-heating NFC identification prototype</p>
+<p class="paragraph body-text">API reference server</p>
+<p class="paragraph body-text">Example developer application</p>
+<p class="paragraph body-text">Automated schema validation</p>
+<p class="paragraph body-text">Phase 4 — Purchase Intelligence</p>
+<p class="paragraph body-text">Consent architecture</p>
+<p class="paragraph body-text">Purchase data schemas</p>
+<p class="paragraph body-text">Retailer integration interfaces</p>
+<p class="paragraph body-text">Aggregate analytics</p>
+<p class="paragraph body-text">Privacy testing</p>
+<p class="paragraph body-text">Phase 5 — Community Review</p>
+<p class="paragraph body-text">Public technical review</p>
+<p class="paragraph body-text">Independent implementation testing</p>
+<p class="paragraph body-text">Security review</p>
+<p class="paragraph body-text">Manufacturer participation</p>
+<p class="paragraph body-text">Specification revision</p>
+<p class="paragraph body-text">Phase 6 — Version 1.0</p>
+<p class="paragraph body-text">Stable published specification</p>
+<p class="paragraph body-text">Public conformance suite</p>
+<p class="paragraph body-text">Certification program</p>
+<p class="paragraph body-text">Official release documentation</p>
+<h2>Guiding Principle</h2>
+<p class="paragraph body-text">Technology should be interoperable, accessible and designed around people.</p>
+<p class="paragraph body-text">Barkly Labs will develop this ecosystem collaboratively, transparently and at a sustainable pace.</p>
+<p class="paragraph body-text">People are people, not numbers.</p>
+
+        
+
+    </article>
+
+</main>
+
+
+<footer>
+    BARKLY DOCS · DOCUMENTATION IS INFRASTRUCTURE.
+</footer>
+
+</body>
+</html>
